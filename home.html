@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>33rd Creative</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Syncopate:wght@700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <style>
         * {
@@ -94,27 +94,6 @@
 
         .bar-segment:last-child {
             border-radius: 0 3px 3px 0;
-        }
-
-        /* Titles on bars that have a gallery (shown once after the intro, then faded out) */
-        .bar-label {
-            position: absolute;
-            z-index: 2;
-            pointer-events: none;
-            font-family: 'Syncopate', 'Montserrat', sans-serif;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            white-space: nowrap;
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-            opacity: 0;
-            transition: opacity 0.8s ease;
-        }
-
-        .bar-labels-on .bar-label {
-            opacity: 0.85;
         }
 
         .bar-segment .track-title {
@@ -625,13 +604,6 @@
 
             .bar-segment:last-child {
                 border-radius: 0 0 4px 4px !important;
-            }
-
-            .bar-label {
-                writing-mode: horizontal-tb;
-                transform: none;
-                left: 16px;
-                font-size: 10px;
             }
 
             .bar-segment .track-title {
@@ -4613,21 +4585,6 @@
                 hintTimer = setTimeout(tick, HINT_REPEAT_MS);
             }, delay);
         }
-
-        // Titles on the content bars; dark text on the light-grey bars, light on dark
-        contentTracks.forEach(trackIndex => {
-            const seg = segments[trackIndex];
-            if (!seg) return;
-            const label = document.createElement('span');
-            label.className = 'bar-label';
-            label.textContent = trackNames[trackIndex];
-            const lum = parseInt(grayColors[trackIndex].slice(1, 3), 16);
-            label.style.color = lum > 0x90 ? 'rgba(0, 0, 0, 0.6)' : 'rgba(255, 255, 255, 0.85)';
-            seg.appendChild(label);
-        });
-        // Show the titles once, alongside the first colour flash, then fade them out for good
-        setTimeout(() => gradientBar.classList.add('bar-labels-on'), 3300);  // after the intro
-        setTimeout(() => gradientBar.classList.remove('bar-labels-on'), 6800);
 
         scheduleHint(3300); // just after the intro reveals the page
 
